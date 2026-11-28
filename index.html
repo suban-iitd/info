@@ -356,6 +356,8 @@
   .commentary-item .c-meta{font-size:0.82rem; color:var(--ink-faint); font-family:'IBM Plex Mono', monospace;}
   .commentary-item .c-meta a{color:var(--ink-faint); font-family:'Inter', sans-serif;}
   .commentary-item .c-meta a:hover{color:var(--accent);}
+  .commentary-item .c-more{font-size:0.82rem;}
+  .commentary-item .c-more a{color:var(--accent);}
   .no-results{color:var(--ink-faint); font-size:0.9rem; padding:1rem 0;}
   .load-more-row{margin-top:1.4rem; text-align:center;}
 
@@ -719,6 +721,9 @@
   ];
 
   const COMMENTARIES = [
+    { t: "How does AI prove theorems?", a: "Aalok Thakkar, Subhashis Banerjee", v: "The Indian Express", d: "27 November 2026",
+  link: "https://indianexpress.com/article/explained/explained-ai/ai-mathematical-proofs-lean-proof-assistant-10979584/",
+  more: [ { label: "(An earlier longer version)", url: "https://subhashis-banerjee.in/misc/theorem-proving.pdf" } ] },
     { t: "Data Protection Act: Consent Cannot Replace a Proportionality Test", a: "Subhashis Banerjee", v: "The India Forum", d: "9 November 2026", link: "https://www.theindiaforum.in/law/consent-cannot-replace-proportionality-test" },
     { t: "Aadhaar's Success Story Deserves a Closer Look", a: "Subhashis Banerjee", v: "Tech Policy Press", d: "14 August 2026", link: "https://www.techpolicy.press/aadhaars-success-story-deserves-a-closer-look/" },
     { t: "When Answers Become Cheap, Judgement Becomes Precious", a: "Subhashis Banerjee", v: "The Indian Express", d: "11 May 2026", link: "https://x.com/ashokauniv/status/2054139268575158685?s=46" },
@@ -895,7 +900,12 @@
       const titleHtml = c.link
         ? `<a href="${c.link}" target="_blank" rel="noopener">${c.t}</a>`
         : c.t;
-      li.innerHTML = `<span class="c-title">${titleHtml}</span><span class="c-meta">${c.d} · ${c.v}${c.a && c.a !== 'Subhashis Banerjee' ? ' · ' + c.a : ''}</span>`;
+      const moreHtml = (c.more || [])
+        .map(m => `<a href="${m.url}" target="_blank" rel="noopener">${m.label}</a>`)
+        .join(' · ');
+      li.innerHTML = `<span class="c-title">${titleHtml}</span>`
+        + `<span class="c-meta">${c.d} · ${c.v}${c.a && c.a !== 'Subhashis Banerjee' ? ' · ' + c.a : ''}</span>`
+        + (moreHtml ? `<span class="c-more">${moreHtml}</span>` : '');
       commentaryListEl.appendChild(li);
     });
 
